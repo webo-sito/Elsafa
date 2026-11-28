@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفع المصروفات الدراسية | مدرسة السيف الحديثة للغات</title>
+<meta name="description" content="بيانات سداد المصروفات الدراسية لمدرسة السيف الحديثة للغات.">
+<meta name="theme-color" content="#020087">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Palette sampled directly from the logo: royal navy #020087 (primary), sky blue #00ACEE (secondary), white */
+:root{
+  --navy:#020087; --navy-deep:#01015C; --navy-lift:#0A0AA6; --sky:#00ACEE; --sky-light:#8FD8F8; --tint:#EDF8FD;
+  --bg:#F5FAFD; --ink:#12163F; --muted:#4D5A7C; --line:#D6E4F0;
+  --head:"Noto Naskh Arabic","IBM Plex Sans Arabic",Tahoma,serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.8;min-height:100vh}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
+
+/* Header: logo at the top right (RTL start), double rule echoes the logo's navy + sky rings */
+.masthead{background:#fff;border-bottom:3px solid var(--navy);box-shadow:0 1px 0 0 #fff,0 4px 0 -0px var(--sky);padding:env(safe-area-inset-top) clamp(16px,4vw,56px) 0}
+.masthead-in{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:18px;padding-block:14px}
+.logo{flex:none;width:92px;height:92px}
+.logo img{display:block;width:100%;height:100%}
+.names strong{display:block;font-family:var(--head);font-weight:700;font-size:clamp(21px,5.4vw,29px);line-height:1.4;color:var(--navy)}
+.names span{display:block;font-size:14.5px;color:var(--muted);direction:ltr;text-align:right;letter-spacing:.02em}
+.portal{text-align:end;border-inline-end:2px solid var(--sky);padding-inline-end:16px;line-height:1.5}
+.portal b{display:block;font-family:var(--head);font-size:18px;color:var(--navy)}
+.portal span{display:block;font-size:13.5px;color:var(--muted);direction:ltr;text-align:left}
+
+/* Title band */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;margin-top:7px}
+.hero::before{content:"";position:absolute;left:-90px;top:50%;width:340px;height:340px;margin-top:-170px;border-radius:50%;border:34px solid var(--navy-lift);outline:2px solid var(--sky);outline-offset:14px;opacity:.9}
+.hero .wrap{position:relative;padding-block:36px 40px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(28px,7vw,40px);line-height:1.4}
+.hero .en{direction:ltr;text-align:right;color:var(--sky-light);font-size:15px;letter-spacing:.02em}
+.hero p{margin-top:10px;max-width:52ch;color:#DDE6FA}
+
+.layout{display:grid;align-items:start;gap:44px;padding-block:40px 56px;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+h2{font-family:var(--head);font-weight:700;color:var(--navy);font-size:23px;line-height:1.4;position:relative;padding-bottom:12px;margin-bottom:16px}
+h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:44px;height:3px;background:var(--sky)}
+h2 small{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);direction:ltr;text-align:right}
+
+.cards{display:grid;gap:14px}
+.dcard{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--navy);border-radius:10px;padding:18px 20px}
+.dcard.acct{background:var(--tint);border-color:#BFE3F5;border-inline-start-color:var(--sky)}
+.dlabel{display:block;color:var(--muted);font-size:15px}
+.dline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-top:6px}
+.dval{font-weight:600;font-size:clamp(19px,5vw,23px);line-height:1.5;color:var(--navy)}
+.num{direction:ltr;text-align:start;font-variant-numeric:tabular-nums;letter-spacing:.03em;font-size:clamp(15px,4.6vw,22px);font-weight:600;color:var(--navy);word-break:break-all}
+.empty{color:var(--muted);font-weight:500;font-size:18px;letter-spacing:0}
+.meta{margin-top:14px;border-top:1px solid var(--line)}
+.meta>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted);font-size:15px;flex:none}
+dd{font-weight:500;text-align:end}
+
+.btn{font:inherit;font-weight:600;font-size:16px;min-height:48px;border-radius:8px;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid var(--navy);transition:background .2s,color .2s}
+.btn svg{flex:none}
+.btn-solid{background:var(--navy);color:#fff}
+.btn-solid:hover:not(:disabled){background:var(--navy-deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;display:flex;gap:14px;padding-bottom:18px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s,arabic-indic);flex:none;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;border:3px solid var(--bg);outline:1.5px solid var(--sky);display:grid;place-items:center;font-weight:600}
+.steps li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:17px;top:38px;bottom:0;width:1.5px;background:var(--sky);opacity:.5}
+.steps span{padding-top:4px}
+
+.notice{margin-top:34px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--sky);border-radius:10px;padding:20px 22px}
+.notice h2{font-size:20px;margin-bottom:10px;padding-bottom:10px}
+.notes{list-style:none;padding:0;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:14.5px;color:var(--muted)}
+.notes:empty{display:none}
+
+footer{background:#fff;border-top:3px solid var(--navy);box-shadow:0 -4px 0 -0px var(--sky);text-align:center;color:var(--muted);font-size:14px;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+footer b{display:block;font-family:var(--head);font-size:17px;color:var(--navy)}
+footer .en{direction:ltr;display:block}
+
+.toast{position:fixed;inset-inline:0;bottom:calc(22px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90vw;background:var(--navy);color:#fff;border-radius:10px;padding:12px 20px;font-weight:500;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.toast::before{content:"✓";color:var(--sky-light);font-weight:700;margin-inline-end:10px}
+.toast.show{opacity:1;transform:none}
+
+@media (min-width:900px){.layout{grid-template-columns:1.35fr 1fr;gap:48px;padding-block:52px 72px}}
+@media (max-width:700px){.portal{display:none}}
+@media (max-width:480px){.dline .btn{flex:1 1 100%}.meta>div{flex-direction:column;gap:2px}dd{text-align:start}.logo{width:76px;height:76px}.hero::before{display:none}.dcard{padding:16px}}
+@media (max-width:360px){.brand{gap:12px}.logo{width:66px;height:66px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol>
+</svg>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">
+      <div class="logo" id="logo"><img id="logoImg" width="92" height="92" alt=""></div>
+      <div class="names"><strong id="nameAr"></strong><span id="nameEn"></span></div>
+    </div>
+    <div class="portal"><b>بوابة سداد المصروفات</b><span>Tuition Payment Portal</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 id="payTitle">دفع المصروفات الدراسية</h1>
+    <p class="en">Tuition Payment</p>
+    <p>يمكنك سداد المصروفات الدراسية بتحويل بنكي عبر تطبيق InstaPay أو تطبيق البنك الخاص بك، باستخدام بيانات حساب المدرسة التالية.</p>
+  </div>
+</section>
+
+<main class="wrap layout">
+  <section class="bank" aria-labelledby="bankTitle">
+    <h2 id="bankTitle">بيانات الحساب البنكي<small>Bank Account Details</small></h2>
+    <div class="cards">
+      <div class="dcard">
+        <span class="dlabel">اسم المستفيد</span>
+        <div class="dline"><span class="dval" id="benef"></span><button class="btn btn-solid" id="copyBenef" type="button"><svg width="20" height="20" aria-hidden="true"><use href="#i-copy"/></svg>نسخ اسم المستفيد</button></div>
+      </div>
+      <div class="dcard acct">
+        <span class="dlabel">رقم الحساب البنكي</span>
+        <div class="dline"><span id="acct"></span><button class="btn btn-solid" id="copyAcct" type="button"><svg width="20" height="20" aria-hidden="true"><use href="#i-copy"/></svg>نسخ رقم الحساب</button></div>
+      </div>
+    </div>
+    <dl class="meta">
+      <div><dt>البنك</dt><dd id="bank"></dd></div>
+      <div><dt>طريقة الدفع</dt><dd id="method"></dd></div>
+    </dl>
+  </section>
+
+  <div>
+    <section id="stepsBox" aria-labelledby="stepsTitle">
+      <h2 id="stepsTitle">خطوات سداد المصروفات<small>How to pay</small></h2>
+      <ol class="steps" id="steps"></ol>
+    </section>
+    <section class="notice" id="noticeBox" aria-labelledby="noticeTitle">
+      <h2 id="noticeTitle">ملاحظة مهمة<small>Important notice</small></h2>
+      <p id="notice"></p>
+      <ul class="notes" id="notes"></ul>
+    </section>
+  </div>
+</main>
+
+<footer><b id="footName"></b><span class="en" id="footNameEn"></span><span>© <span id="year"></span> جميع الحقوق محفوظة</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var C = window.SCHOOL_CONFIG || {}, S = C.school || {}, B = C.bank || {};
+  var $ = function(id){return document.getElementById(id)};
+  var DONE = '<svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg>';
+
+  $("nameAr").textContent = S.nameAr || "";
+  $("nameEn").textContent = S.nameEn || "";
+  $("footName").textContent = S.nameAr || "";
+  $("footNameEn").textContent = S.nameEn || "";
+  $("year").textContent = new Date().getFullYear();
+  $("benef").textContent = B.beneficiary || "";
+  $("bank").textContent = (B.bankNameAr ? B.bankNameAr + " — " : "") + (B.bankName || "");
+  $("method").textContent = B.method || "";
+  document.title = "دفع المصروفات الدراسية | " + (S.nameAr || "");
+
+  if (S.logo) { var im = $("logoImg"); im.src = S.logo; im.alt = S.logoAlt || S.nameAr || ""; im.onerror = function(){ $("logo").hidden = true; }; }
+  else { $("logo").hidden = true; }
+
+  var steps = Array.isArray(C.steps) ? C.steps.filter(Boolean) : [];
+  $("stepsBox").hidden = !steps.length;
+  steps.forEach(function(t){
+    var li = document.createElement("li"), sp = document.createElement("span");
+    sp.textContent = t; li.appendChild(sp); $("steps").appendChild(li);
+  });
+  var notice = String(C.notice || "").split("{beneficiary}").join(B.beneficiary || "");
+  var notes = Array.isArray(C.notes) ? C.notes.filter(Boolean) : [];
+  $("noticeBox").hidden = !notice && !notes.length;
+  $("notice").textContent = notice; $("notice").hidden = !notice;
+  notes.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; $("notes").appendChild(li); });
+
+  var acct = String(B.accountNumber || "").replace(/\s+/g, "");
+  var hasAcct = /^[A-Za-z0-9]{8,34}$/.test(acct);
+  if (acct && !hasAcct) console.warn("[payment page] accountNumber looks invalid (expected 8–34 letters/digits).");
+  $("acct").className = hasAcct ? "num" : "num empty";
+  $("acct").textContent = hasAcct ? acct : "سيتم إضافته قريبًا";
+  if (!hasAcct) acct = "";
+  var benef = String(B.beneficiary || "");
+  $("copyAcct").disabled = !hasAcct;
+  $("copyBenef").disabled = !benef;
+
+  var timer;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(timer); timer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+  function flash(btn){
+    if (btn._t) return;
+    var old = btn.innerHTML; btn.innerHTML = DONE + "تم النسخ";
+    btn._t = setTimeout(function(){ btn.innerHTML = old; btn._t = 0; }, 1800);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  function copy(text, label, btn, srcId){
+    if (!text) return;
+    var done = function(ok){
+      if (ok) { toast("تم نسخ " + label + " بنجاح"); flash(btn); return; }
+      var sel = window.getSelection(), r = document.createRange();
+      r.selectNodeContents($(srcId)); sel.removeAllRanges(); sel.addRange(r);
+      toast("تعذّر النسخ تلقائيًا، تم تحديد النص لنسخه يدويًا");
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
+  }
+  $("copyAcct").addEventListener("click", function(){ copy(acct, "رقم الحساب", this, "acct"); });
+  $("copyBenef").addEventListener("click", function(){ copy(benef, "اسم المستفيد", this, "benef"); });
+})();
+</script>
+</body>
+</html>
